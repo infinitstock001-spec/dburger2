@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<title>D' Burgers | Hamburguesas estilo smash – Fray Luis Beltrán, Mendoza</title>
+<meta name="description" content="D' Burgers: las mejores hamburguesas estilo smash de Fray Luis Beltrán y Villa Nueva, Mendoza. Menú, precios y pedido por WhatsApp.">
+<meta name="author" content="D' Burgers">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dburgers.com.ar/">
+<meta property="og:title" content="D' Burgers | Hamburguesas estilo smash">
+<meta property="og:description" content="Smash burgers en Fray Luis Beltrán y Villa Nueva, Mendoza. Pedí por WhatsApp.">
+<meta property="og:image" content="https://placehold.co/1200x630/0a0a0a/F59E0B?text=D'+Burgers+Smash+Burguers">
+<meta property="og:site_name" content="D' Burgers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D' Burgers | Hamburguesas estilo smash">
+<meta name="twitter:description" content="Smash burgers en Fray Luis Beltrán y Villa Nueva, Mendoza.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================
+     D' BURGERS — Plan 90 USD | Todo en uno
+     ========================================= */
+  :root {
+    --negro: #0a0a0a;
+    --negro-sec: #141414;
+    --negro-ter: #1e1e1e;
+    --naranja: #F59E0B;
+    --naranja-oscuro: #D97706;
+    --naranja-suave: rgba(245, 158, 11, 0.15);
+    --blanco: #ffffff;
+    --borde: rgba(255, 255, 255, 0.12);
+    --gris-texto: #a1a1aa;
+    --fuente-titulos: "Bebas Neue", sans-serif;
+    --fuente-textos: "Barlow Condensed", sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.3s ease;
+    --shadow-glow: 0 0 30px rgba(245, 158, 11, 0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: var(--fuente-textos), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: 100%; max-width: 1140px; padding: 0 20px; margin: 0 auto; }
+  .section { padding: 80px 0; }
+  .bg-dark { background: var(--negro-sec); }
+
+  .section-header { text-align: center; margin-bottom: 50px; }
+  .section-header h2 {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: 4px;
+    color: var(--blanco);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 25px rgba(245, 158, 11, 0.4);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .section-header p {
+    color: var(--naranja);
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  h1, h2, h3, .logo, .btn { font-family: var(--fuente-titulos), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+
+  /* Placeholder imagen CSS (sin archivos externos obligatorios) */
+  .img-placeholder {
+    position: relative;
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 30% 30%, #1a1a1a 0%, #0a0a0a 70%);
+    border: 1px solid var(--borde);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--gris-texto);
+    overflow: hidden;
+  }
+  .img-placeholder .emoji { font-size: clamp(2.5rem, 8vw, 5rem); display: block; margin-bottom: 8px; filter: drop-shadow(0 0 8px rgba(245,158,11,0.3)); }
+  .img-placeholder .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; }
+
+  .img-wrap { position: relative; width: 100%; }
+  .cover-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: var(--radius);
+    border: 2px solid rgba(245,158,11,0.3); box-shadow: var(--shadow-glow);
+    display: block;
+  }
+
+  /* Header fijo */
+  .header {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borde);
+  }
+  .nav-container { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .logo { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--naranja); letter-spacing: 5px; text-shadow: 1px 1px 0 var(--blanco), 0 0 10px rgba(245,158,11,0.4); }
+  .nav { display: flex; align-items: center; gap: 30px; }
+  .nav ul { display: flex; gap: 28px; }
+  .nav a { font-weight: 700; font-size: 0.95rem; letter-spacing: 1.5px; transition: color 0.2s; position: relative; }
+  .nav a::after { content:""; position:absolute; bottom:-6px; left:0; width:0; height:2px; background:var(--naranja); transition:width .25s; }
+  .nav a:hover, .nav a.active { color: var(--naranja); }
+  .nav a:hover::after, .nav a.active::after { width: 100%; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; font-family:var(--fuente-titulos); font-weight:800; border:none; border-radius:50px; cursor:pointer; transition:transform .2s,box-shadow .2s,filter .2s; }
+  .btn-orange { background:var(--naranja); color:var(--negro); padding:14px 30px; font-size:0.95rem; letter-spacing:1px; }
+  .btn-orange:hover { background:var(--naranja-oscuro); box-shadow:var(--shadow-glow); transform:translateY(-2px); }
+  .btn-whatsapp { background:#25D366; color:#fff; padding:14px 26px; font-size:0.9rem; gap:8px; }
+  .btn-whatsapp:hover { background:#1fb358; box-shadow:0 0 25px rgba(37,211,102,0.45); transform:translateY(-2px); }
+
+  /* Botón flotante WhatsApp */
+  .float-whatsapp {
+    position:fixed; right:22px; bottom:22px; z-index:999;
+    width:56px; height:56px; background:#25D366; color:#fff;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; box-shadow:0 6px 20px rgba(37,211,102,0.45);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .float-whatsapp:hover { transform:scale(1.12); box-shadow:0 8px 28px rgba(37,211,102,0.65); }
+  .float-whatsapp span { display:block; line-height:1; }
+
+  .nav-toggle { display:none; background:none; border:none; color:var(--blanco); font-size:1.6rem; cursor:pointer; padding:8px; }
+  .nav-toggle .bar { display:block; width:24px; height:2px; background:var(--blanco); margin:5px 0; transition:.3s; }
+
+  /* Hero */
+  .hero {
+    position:relative; background:radial-gradient(circle at top center,#161616 0%,var(--negro) 60%);
+    color:var(--blanco); text-align:center; padding:80px 20px 90px; overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; top:-10%; left:50%; transform:translateX(-50%);
+    width:700px; height:500px; background:radial-gradient(circle,rgba(245,158,11,0.10) 0%,transparent 55%);
+    z-index:0; pointer-events:none;
+  }
+  .hero > * { position:relative; z-index:1; }
+  .badge {
+    display:inline-flex; align-items:center; gap:6px; background:var(--naranja); color:var(--negro);
+    font-family:var(--fuente-titulos); font-size:0.85rem; padding:6px 16px; border-radius:40px;
+    font-weight:800; margin-bottom:18px; letter-spacing:1px; box-shadow:0 0 16px rgba(245,158,11,0.45);
+  }
+  .hero h1 { font-size:clamp(2.8rem,10vw,5.5rem); line-height:1.05; margin-bottom:14px; letter-spacing:5px; text-shadow:0 4px 12px rgba(0,0,0,0.85), 0 0 30px rgba(245, 158, 11, 0.35); font-weight: 400; }
+  .hero p { font-size:clamp(1rem,2vw,1.15rem); color:#d1d1d1; margin-bottom:14px; max-width:640px; margin:0 auto; font-weight: 400; }
+  .location { font-size:1.05rem; color:var(--naranja); font-weight:800; margin-bottom:30px; text-transform:uppercase; letter-spacing:1.5px; }
+  .hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .hero-visual { margin-top:25px; }
+
+  /* Controles carta */
+  .burger-controls { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:40px; }
+  #burger-search {
+    padding:12px 20px; border-radius:50px; border:1px solid var(--naranja);
+    background:var(--negro-sec); color:var(--blanco); font-family:var(--fuente-textos); font-size:0.9rem;
+    width:280px; outline:none; transition:border-color .2s,box-shadow .2s;
+  }
+  #burger-search:focus { border-color:var(--blanco); box-shadow:0 0 0 3px var(--naranja-suave); }
+  .filter-chips { display:flex; gap:10px; flex-wrap:wrap; }
+  .filter-chip {
+    padding:8px 18px; border:1px solid var(--naranja); border-radius:50px; background:transparent;
+    color:var(--naranja); font-family:var(--fuente-titulos); font-size:0.8rem; cursor:pointer; transition:all .2s;
+  }
+  .filter-chip:hover, .filter-chip.active { background:var(--naranja); color:var(--negro); }
+
+  /* Grid hamburguesas */
+  .burger-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:26px; }
+  .card {
+    background:var(--negro-sec); border:1px solid var(--borde); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; transition:transform .25s,box-shadow .25s,border-color .25s; position:relative;
+  }
+  .card:hover { transform:translateY(-5px); border-color:var(--naranja); box-shadow:var(--shadow-glow); }
+  .card-img { position:relative; width:100%; height:210px; border-bottom:1px solid var(--borde); overflow:hidden; }
+  .card-body { padding:20px; flex:1; display:flex; flex-direction:column; gap:10px; }
+  .card h3 { font-family:var(--fuente-titulos); font-size:1.35rem; color:var(--blanco); margin-bottom:6px; letter-spacing:1px; font-weight: 400; }
+  .card p { font-size:0.92rem; color:#c9c9c9; margin-bottom:8px; flex:1; font-weight: 400; }
+  .size-selector { display:flex; gap:6px; margin-bottom:6px; }
+  .size-selector button {
+    flex:1; padding:7px 6px; border:1px solid var(--naranja); background:transparent; color:var(--naranja);
+    font-family:var(--fuente-titulos); font-size:0.72rem; cursor:pointer; border-radius:var(--radius-sm); transition:all .2s;
+  }
+  .size-selector button.active { background:var(--naranja); color:var(--negro); }
+  .card .precio { font-family:var(--fuente-titulos); font-size:1.25rem; color:var(--naranja); font-weight:800; margin-top:auto; }
+  .card-actions { display:flex; gap:10px; margin-top:6px; }
+  .btn-agregar { flex:1; background:var(--naranja); color:var(--negro); border:none; border-radius:var(--radius-sm); padding:9px 10px; font-family:var(--fuente-titulos); font-size:0.78rem; cursor:pointer; transition:filter .2s; }
+  .btn-agregar:hover { filter:brightness(0.9); }
+  .btn-ws-sm { flex:1; background:#25D366; color:#fff; border:none; border-radius:var(--radius-sm); padding:9px 10px; font-family:var(--fuente-titulos); font-size:0.7rem; gap:6px; cursor:pointer; transition:filter .2s; display:inline-flex; align-items:center; justify-content:center; }
+  .btn-ws-sm:hover { filter:brightness(0.92); }
+
+  /* Tabla precios */
+  .price-table { max-width:640px; margin:0 auto; border:1px solid var(--naranja); border-radius:var(--radius); overflow:hidden; background:var(--negro-sec); }
+  .price-table table { width:100%; border-collapse:collapse; }
+  .price-table th, .price-table td { padding:18px 22px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .price-table th { background:var(--naranja); color:var(--negro); font-family:var(--fuente-titulos); font-size:1.1rem; letter-spacing:1px; }
+  .price-table tr:last-child td { border-bottom:none; }
+  .price-table td.size-name { font-weight:800; color:var(--blanco); }
+  .price-table td.price { font-family:var(--fuente-titulos); font-size:1.4rem; color:var(--naranja); }
+
+  /* Cards productos simples */
+  .product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; }
+  .product-card {
+    background:var(--negro-sec); border:1px solid var(--borde); border-radius:var(--radius);
+    padding:24px; text-align:center; transition:border-color .25s,box-shadow .25s,transform .25s;
+  }
+  .product-card:hover { border-color:var(--naranja); box-shadow:var(--shadow-glow); transform:translateY(-3px); }
+  .product-card .emoji { font-size:3rem; display:block; margin-bottom:12px; filter:drop-shadow(0 0 10px rgba(245,158,11,0.25)); }
+  .product-card h3 { font-family:var(--fuente-titulos); font-size:1.3rem; margin-bottom:8px; letter-spacing:1px; font-weight: 400; }
+  .product-card p { font-size:0.92rem; color:#c9c9c9; margin-bottom:14px; font-weight: 400; }
+  .product-card .precio { display:block; font-family:var(--fuente-titulos); font-size:1.3rem; color:var(--naranja); margin-bottom:16px; }
+
+  /* Tabs bebidas */
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:34px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:18px; }
+  .tab-btn { padding:10px 22px; border:none; background:transparent; color:var(--gris-texto); font-family:var(--fuente-titulos); font-size:0.9rem; cursor:pointer; border-bottom:3px solid transparent; transition:color .2s,border-color .2s; }
+  .tab-btn:hover, .tab-btn.active { color:var(--naranja); border-bottom-color:var(--naranja); }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; animation:fadeIn .4s ease; }
+  .drink-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
+  .drink-item { background:var(--negro-sec); border:1px solid var(--borde); border-radius:var(--radius); padding:20px; text-align:center; transition:border-color .25s; }
+  .drink-item:hover { border-color:var(--naranja); }
+  .drink-item .emoji { font-size:2.6rem; display:block; margin-bottom:8px; }
+  .drink-item h4 { font-family:var(--fuente-titulos); font-size:1.1rem; margin-bottom:6px; letter-spacing:0.5px; font-weight: 400; }
+  .drink-item .precio { color:var(--naranja); font-family:var(--fuente-titulos); font-size:1.15rem; margin-bottom:12px; display:block; }
+
+  /* Contacto */
+  .contacto-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; margin-top:30px; }
+  .contacto-card { background:var(--negro-sec); border:1px solid var(--naranja); border-radius:var(--radius); padding:30px; text-align:center; transition:box-shadow .25s; }
+  .contacto-card:hover { box-shadow:var(--shadow-glow); }
+  .contacto-card h3 { font-family:var(--fuente-titulos); font-size:1.5rem; margin-bottom:10px; letter-spacing:1px; font-weight: 400; }
+  .contacto-card p { color:#c9c9c9; margin-bottom:12px; font-size:0.95rem; font-weight: 400; }
+  .btn-contacto-ws { background:#25D366; color:#fff; border:none; border-radius:14px; padding:16px 22px; font-family:var(--fuente-titulos); font-size:1rem; cursor:pointer; width:100%; margin-top:8px; box-shadow:0 0 25px rgba(37,211,102,0.35); }
+  .btn-contacto-ws:hover { background:#1fb358; }
+  .instagram-placeholder { margin-top:20px; font-size:0.8rem; color:var(--gris-texto); text-transform:uppercase; letter-spacing:1.5px; }
+  .mapa-wrap { border-radius: var(--radius); overflow:hidden; border:1px solid var(--borde); margin-top:20px; }
+  .mapa-wrap iframe { width:100%; height:300px; display:block; border:none; }
+
+  /* Nosotros */
+  .nosotros-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; margin-top:30px; text-align:center; }
+  .nosotros-card { background:var(--negro-sec); border:1px solid var(--borde); border-radius:var(--radius); padding:30px; }
+  .nosotros-card .emoji { font-size:3rem; display:block; margin-bottom:12px; }
+  .nosotros-card h3 { font-family:var(--fuente-titulos); font-size:1.4rem; margin-bottom:10px; letter-spacing:1px; font-weight: 400; }
+  .nosotros-card p { color:#c9c9c9; font-size:0.95rem; line-height:1.7; font-weight: 400; }
+
+  /* Animaciones */
+  .reveal { opacity:1; transform:translateY(0); transition:opacity .7s ease,transform .7s ease; }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  /* Carrito drawer */
+  .cart-toggle {
+    position:fixed; right:22px; bottom:94px; z-index:999; width:56px; height:56px;
+    background:var(--naranja); color:var(--negro); border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; box-shadow:var(--shadow-glow); border:none; cursor:pointer; transition:transform .2s;
+  }
+  .cart-toggle:hover { transform:scale(1.08); }
+  .cart-count { position:absolute; top:6px; right:6px; width:20px; height:20px; background:var(--negro); color:var(--naranja); border-radius:50%; font-size:0.7rem; font-weight:800; display:flex; align-items:center; justify-content:center; font-family:var(--fuente-titulos); }
+  .cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1100; display:none; }
+  .cart-drawer {
+    position:fixed; top:0; right:0; width:100%; max-width:400px; height:100vh; background:var(--negro);
+    z-index:1101; display:none; flex-direction:column; border-left:1px solid var(--naranja);
+    box-shadow:-10px 0 40px rgba(0,0,0,0.6); transform:translateX(100%); transition:transform .35s ease;
+  }
+  .cart-drawer.open { transform:translateX(0); display:flex; }
+  .cart-header { padding:26px; border-bottom:1px solid var(--naranja); display:flex; justify-content:space-between; align-items:center; }
+  .cart-header h3 { font-family:var(--fuente-titulos); font-size:1.6rem; }
+  .close-cart { background:none; border:none; color:var(--blanco); font-size:1.8rem; cursor:pointer; line-height:1; }
+  .cart-items { flex:1; overflow-y:auto; padding:24px; display:flex; flex-direction:column; gap:14px; }
+  .cart-item { display:flex; gap:12px; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px; }
+  .cart-item .item-ph { width:56px; height:56px; border-radius:10px; background:var(--negro-ter); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1.5rem; border:1px solid var(--borde); }
+  .cart-item-info { flex:1; }
+  .cart-item-info h4 { font-family:var(--fuente-titulos); font-size:0.95rem; margin-bottom:4px; }
+  .cart-item-info p { font-size:0.8rem; color:var(--gris-texto); }
+  .cart-item-controls { display:flex; align-items:center; gap:8px; }
+  .cart-item-controls button { background:var(--negro-ter); border:1px solid var(--naranja); color:var(--naranja); width:28px; height:28px; border-radius:6px; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; }
+  .cart-item-controls span { font-family:var(--fuente-titulos); font-size:0.9rem; }
+  .cart-item-remove { color:var(--gris-texto); background:none; border:none; cursor:pointer; font-size:1.2rem; line-height:1; }
+  .cart-item-total { font-family:var(--fuente-titulos); font-weight:800; color:var(--blanco); min-width:70px; text-align:right; }
+  .cart-footer { padding:26px; border-top:1px solid var(--naranja); background:var(--negro-sec); }
+  .cart-total { font-family:var(--fuente-titulos); font-size:1.4rem; text-align:right; margin-bottom:20px; color:var(--naranja); }
+  .btn-enviar-pedido { background:#25D366; color:#fff; border:none; border-radius:14px; padding:16px; font-family:var(--fuente-titulos); font-size:1rem; width:100%; cursor:pointer; box-shadow:0 0 25px rgba(37,211,102,0.4); }
+  .btn-enviar-pedido:hover { background:#1fb358; }
+  .cart-empty { text-align:center; padding:50px 20px; color:var(--gris-texto); }
+  .cart-empty p { font-size:1.1rem; margin-bottom:16px; }
+
+  /* Footer */
+  footer { background:var(--negro-sec); border-top:1px solid rgba(255,255,255,0.08); padding:44px 20px 28px; text-align:center; color:var(--gris-texto); font-size:0.9rem; letter-spacing:1.5px; }
+
+  /* Responsive */
+  @media (max-width:768px) {
+    .nav-toggle { display:block; }
+    .nav { position:fixed; inset:72px 0 0 0; background:var(--negro); flex-direction:column; align-items:stretch; gap:0; transform:translateY(-100%); transition:transform .35s; border-top:1px solid var(--borde); }
+    .nav.open { transform:translateY(0); }
+    .nav ul { flex-direction:column; gap:0; padding:24px; }
+    .nav li { border-bottom:1px solid rgba(255,255,255,0.06); }
+    .nav a { display:block; padding:16px 0; font-size:1.1rem; }
+    .hero-actions { flex-direction:column; align-items:center; }
+    .hero-actions .btn { width:100%; max-width:320px; }
+    .burger-controls { flex-direction:column; align-items:stretch; }
+    #burger-search { width:100%; }
+    .cart-drawer { max-width:100%; }
+  }
+  @media (max-width:480px) {
+    .hero h1 { font-size:3rem; }
+    .cart-toggle { right:16px; bottom:16px; }
+    .float-whatsapp { right:16px; bottom:84px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/5492615136193" class="float-whatsapp" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">💬</a>
+
+  <!-- Header fijo -->
+  <header class="header" id="header">
+    <div class="container nav-container">
+      <a href="#inicio" class="logo">D' BURGERS</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#promos">Promos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="https://wa.me/5492615136193" class="btn btn-whatsapp" target="_blank">PEDÍ POR WHATSAPP</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-text reveal">
+        <span class="badge">🍔 Estilo Smash</span>
+        <h1>D' BURGERS</h1>
+        <p>Hamburguesas aplastadas a la plancha, bien cargadas y con todo el sabor.</p>
+        <p class="location">📍 Fray Luis Beltrán · Villa Nueva, Mendoza</p>
+        <div class="hero-actions">
+          <a href="#carta" class="btn btn-orange">Ver carta</a>
+          <a href="https://wa.me/5492615136193" class="btn btn-whatsapp" target="_blank">Pedir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="img-wrap hero-img-wrap" style="max-width:420px;margin:0 auto;">
+          <img src="burger-hero.jpg" alt="Smash burger D' Burgers" class="cover-img" onerror="this.style.display='none'">
+          <div class="img-placeholder">
+            <span class="emoji">🍔</span>
+            <span class="label">Foto de la casa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carta -->
+  <section class="section bg-dark" id="carta">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2>15 variedades para elegir</h2>
+        <p>Todas estilo smash. Elegí tu tamaño: Simple, Doble o Triple.</p>
+      </header>
+      <div class="burger-controls reveal">
+        <input type="search" id="burger-search" placeholder="Buscar hamburguesa…" autocomplete="off">
+        <div class="filter-chips">
+          <button type="button" class="filter-chip active" data-filter="todas">Todas</button>
+          <button type="button" class="filter-chip" data-filter="bacon">Con Bacon</button>
+          <button type="button" class="filter-chip" data-filter="cheddar">Con Cheddar</button>
+          <button type="button" class="filter-chip" data-filter="picante">Picantes</button>
+        </div>
+      </div>
+      <div class="burger-grid" id="burger-grid"></div>
+    </div>
+  </section>
+
+  <!-- Tamaños y precios -->
+  <section class="section" id="tamaños">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2>Tamaños y precios</h2>
+        <p>Se elige tamaño en cada hamburguesa de la carta</p>
+      </header>
+      <div class="price-table reveal">
+        <table>
+          <thead><tr><th>Tamaño</th><th>Precio</th></tr></thead>
+          <tbody>
+            <tr><td class="size-name">Simple</td><td class="price">$15.000</td></tr>
+            <tr><td class="size-name">Doble</td><td class="price">$18.000</td></tr>
+            <tr><td class="size-name">Triple</td><td class="price">$21.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menú infantil + Medallón de pollo -->
+  <section class="section bg-dark" id="infantil">
+    <div class="container"></div>
+  </section>
+
+  <!-- Super Promos -->
+  <section class="section" id="promos">
+    <div class="container"></div>
+  </section>
+
+  <!-- Super Lomo + Papas -->
+  <section class="section bg-dark" id="lomo">
+    <div class="container"></div>
+  </section>
+
+  <!-- Panchos -->
+  <section class="section" id="panchos">
+    <div class="container"></div>
+  </section>
+
+  <!-- Acompañamientos -->
+  <section class="section bg-dark" id="acompanamientos">
+    <div class="container"></div>
+  </section>
+
+  <!-- Salsas y extras -->
+  <section class="section" id="salsas">
+    <div class="container"></div>
+  </section>
+
+  <!-- Bebidas -->
+  <section class="section bg-dark" id="bebidas">
+    <div class="container"></div>
+  </section>
+
+  <!-- Nosotros -->
+  <section class="section bg-dark" id="nosotros">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2>Nosotros</h2>
+        <p>Con hambre de servirte</p>
+      </header>
+      <div class="nosotros-grid">
+        <div class="nosotros-card reveal">
+          <div class="emoji">🍔</div>
+          <h3>Estilo Smash</h3>
+          <p>Carne aplastada a la plancha, bien dorada y con todo el sabor.</p>
+        </div>
+        <div class="nosotros-card reveal">
+          <div class="emoji">📍</div>
+          <h3>Zonas de entrega</h3>
+          <p>Fray Luis Beltrán y Villa Nueva, Mendoza. Retiro o delivery a domicilio.</p>
+        </div>
+        <div class="nosotros-card reveal">
+          <div class="emoji">💬</div>
+          <h3>Pedido fácil</h3>
+          <p>Armá tu carrito y envíanos el pedido por WhatsApp en un toque.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto / Ubicación -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2>Contacto / Ubicación</h2>
+        <p>Donde encontrarnos</p>
+      </header>
+      <div class="contacto-grid">
+        <div class="contacto-card reveal">
+          <h3>📍 Fray Luis Beltrán</h3>
+          <p>Maipú, Mendoza, Argentina</p>
+          <p>Zona céntrica, fácil acceso</p>
+          <button type="button" class="btn-contacto-ws" onclick="app.pedirWSContacto()">Pedir por WhatsApp</button>
+        </div>
+        <div class="contacto-card reveal">
+          <h3>📍 Villa Nueva</h3>
+          <p>Maipú, Mendoza, Argentina</p>
+          <p>Atención a domicilio en la zona</p>
+          <button type="button" class="btn-contacto-ws" onclick="app.pedirWSContacto()">Pedir por WhatsApp</button>
+        </div>
+        <div class="contacto-card reveal">
+          <h3>📸 Instagram</h3>
+          <p>Seguinos para novedades y promos</p>
+          <a href="https://instagram.com/d._burgers" target="_blank" rel="noopener" class="btn-orange" style="width:100%;">Ver Instagram</a>
+          <p class="instagram-placeholder">@d._burgers</p>
+        </div>
+      </div>
+      <div class="mapa-wrap reveal" style="margin-top:30px;">
+        <iframe src="https://www.google.com/maps?q=D%27Burger+Beltr%C3%A1n+Santa+Fe&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" aria-label="Mapa de D'Burger"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">© D' Burgers – Fray Luis Beltrán, Mendoza</div>
+  </footer>
+
+  <!-- Carrito -->
+  <button type="button" class="cart-toggle" id="cart-toggle" aria-label="Carrito de compras">🛒 <span class="cart-count">0</span></button>
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Tu carrito</h3>
+      <button type="button" class="close-cart" aria-label="Cerrar carrito" onclick="app.closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total" id="cart-total">Total: $0</div>
+      <button type="button" class="btn-enviar-pedido" onclick="app.sendOrder()">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+
+<script>
+/* =========================================
+   D' BURGERS — Plan 90 USD | Todo en uno
+   ========================================= */
+const WHATSAPP = "5492615136193";
+const IG_USERNAME = "d._burgers";
+
+const TAMAÑOS = {
+  simple: { label: "Simple", precio: 15000 },
+  doble: { label: "Doble", precio: 18000 },
+  triple: { label: "Triple", precio: 21000 },
+};
+
+const BURGERS = [
+  { id: 1, name: "Cheeseburger", ingredients: "Cebolla, cheddar, ketchup y mayonesa.", tags: ["cheddar"] },
+  { id: 2, name: "Sweet", ingredients: "Cebolla caramelizada, cheddar, bacon y salsa D'.", tags: ["bacon","cheddar"] },
+  { id: 3, name: "D' Onions Rings", ingredients: "Aros de cebolla, cheddar, bacon y salsa Onion Rings.", tags: ["bacon"] },
+  { id: 4, name: "Americana", ingredients: "Cebolla, cheddar, tomate, lechuga y salsa D'.", tags: [] },
+  { id: 5, name: "Barbacoa", ingredients: "Cebolla, barbacoa, cheddar y bacon.", tags: ["bacon"] },
+  { id: 6, name: "D' Crispy", ingredients: "Cebolla crispy, bacon en cubos, cheddar y salsa Tasty.", tags: ["bacon"] },
+  { id: 7, name: "TNT", ingredients: "Cebolla grillada, jalapeño, cheddar, pepinillos agridulces y mayonesa Sriracha.", tags: ["picante"] },
+  { id: 8, name: "Bluecheese", ingredients: "Cebolla caramelizada, roquefort, tomate, bacon y salsa D'.", tags: ["bacon"] },
+  { id: 9, name: "D'Lirante", ingredients: "Cebolla morada, provolone, huevo, jamón, lechuga, tomate y mayonesa casera.", tags: [] },
+  { id: 10, name: "Motz", ingredients: "Cebolla, cheddar, bacon y salsa D'.", tags: ["bacon"] },
+  { id: 11, name: "Big' D", ingredients: "Cebolla, cheddar, lechuga, pepinillos y salsa Big D'.", tags: [] },
+  { id: 12, name: "D' House", ingredients: "Cebolla encurtida, bacon, provolone y mayonesa casera.", tags: ["bacon"] },
+  { id: 13, name: "Argenta", ingredients: "Criolla, provolone y mayochimi.", tags: [] },
+  { id: 14, name: "Molotov", ingredients: "Guacamole, cheddar y mayonesa.", tags: [] },
+  { id: 15, name: "Bacon", ingredients: "Cebolla, bacon, cheddar, mayonesa y ketchup.", tags: ["bacon"] },
+];
+
+const KIDS = { name: "Menú Infantil", ingredients: "Cheddar, mayonesa y ketchup.", price: 13500, emoji: "🍔" };
+const POLLO = { name: "Medallón de Pollo", ingredients: "Medallón crujiente, lechuga, tomate y mayonesa casera.", price: 11000, emoji: "🍗" };
+const PROMOS = [
+  { name: "Super Promo Doble", desc: "2 Doble Carne + 2 Papas grandes + 2 Gaseosas 500ml", price: 35000, emoji: "🔥" },
+  { name: "Super Promo Familiar", desc: "4 Hamburguesas Simple + 4 Papas + 1 Gaseosa 2.25L", price: 59000, emoji: "👨‍👩‍👧‍👦" },
+  { name: "Promo Smash", desc: "1 Doble + 1 Papas + 1 Gaseosa 500ml", price: 21000, emoji: "⚡" },
+];
+const LOMO = { name: "Super Lomo + Papas", desc: "Lomo al pan con cheddar, huevo, jamón, lechuga, tomate y mayonesa. Acompañado de papas fritas.", price: 14000, emoji: "🥩" };
+const PANCHOS = [
+  { name: "Pancho Clásico", desc: "Con puré, mayonesa, ketchup y mostaza.", price: 3500, emoji: "🌭" },
+  { name: "Pancho Completo", desc: "Con puré, papas paja, mayonesa, ketchup, mostaza y salsa golf.", price: 5000, emoji: "🌭" },
+  { name: "Pancho D' Burgers", desc: "Con cheddar, bacon, cebolla caramelizada y salsa D'.", price: 6500, emoji: "🌭" },
+];
+const SIDES = [
+  { name: "Papas Fritas", desc: "Papas cortadas a mano.", price: 4000, emoji: "🍟" },
+  { name: "Papas con Cheddar", desc: "Papas fritas con salsa cheddar derretida.", price: 5500, emoji: "🍟" },
+  { name: "Nuggets de Pollo (6)", desc: "Con salsa barbacoa o mostaza y miel.", price: 6000, emoji: "🍗" },
+  { name: "Picada", desc: "Queso, salame, jamón, aceitunas y huevo.", price: 9000, emoji: "🧀" },
+  { name: "Aros de Cebolla", desc: "Rebozados y crocantes, con salsa D'.", price: 5000, emoji: "🧅" },
+];
+const SALSAS = [
+  { name: "Salsa D'", price: 500, emoji: "🧂" },
+  { name: "Salsa Barbacoa", price: 500, emoji: "🧂" },
+  { name: "Mayonesa Sriracha", price: 500, emoji: "🧂" },
+  { name: "Mayo chimí", price: 500, emoji: "🧂" },
+  { name: "Cheddar extra", price: 800, emoji: "🧂" },
+  { name: "Bacon extra", price: 1000, emoji: "🧂" },
+];
+const BEBIDAS = {
+  gaseosas: [
+    { name: "Gaseosa 500ml", price: 1200, emoji: "🥤" },
+    { name: "Gaseosa 1.5L", price: 2500, emoji: "🥤" },
+    { name: "Agua con gas 500ml", price: 1000, emoji: "🥛" },
+    { name: "Agua sin gas 500ml", price: 900, emoji: "🥛" },
+  ],
+  "latas-chicas": [
+    { name: "Cerveza lata 473ml", price: 1800, emoji: "🍺" },
+    { name: "Cerveza botella chica 330ml", price: 1600, emoji: "🍺" },
+  ],
+  710: [
+    { name: "Cerveza 710ml", price: 3000, emoji: "🍺" },
+  ],
+  combos: [
+    { name: "Combo Simple (Burger + Papas + Gaseosa)", price: 19000, emoji: "🍔" },
+    { name: "Combo Doble (Doble Burger + Papas + Gaseosa)", price: 24000, emoji: "🍔" },
+    { name: "Combo Familiar (4 Burgers + 4 Papas + 2 Gaseosas)", price: 62000, emoji: "🍔" },
+  ],
+};
+const TAB_LABELS = { gaseosas: "Gaseosas y aguas", "latas-chicas": "Cervezas lata y botella", 710: "Cervezas 710", combos: "Combos" };
+
+let carrito = [];
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+function formatPrice(n) { return n.toLocaleString("es-AR", { minimumFractionDigits:0, maximumFractionDigits:0 }); }
+function openWA(text) { window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank"); }
+
+const app = {
+  init() {
+    this.renderBurgers();
+    this.renderKids();
+    this.renderPromos();
+    this.renderLomo();
+    this.renderPanchos();
+    this.renderSides();
+    this.renderSalsas();
+    this.renderBebidas();
+    this.renderContacto();
+    this.setupListeners();
+    this.setupScrollSpy();
+    this.setupReveal();
+  },
+
+  renderBurgers() {
+    const grid = $("#burger-grid");
+    const search = $("#burger-search");
+    const chips = $$(".filter-chip");
+    let filtroTexto = "", filtroTag = "todas";
+    const match = (b) => b.name.toLowerCase().includes(filtroTexto.toLowerCase()) && (filtroTag === "todas" || b.tags.includes(filtroTag));
+    const render = () => {
+      grid.innerHTML = BURGERS.filter(match).map(b => {
+        const size = TAMAÑOS.simple;
+        return `
+          <article class="card reveal" data-id="${b.id}">
+            <div class="card-img">
+              <img src="burger.jpg" alt="${b.name}" class="cover-img" onerror="this.style.display='none'">
+              <div class="img-placeholder"><span class="emoji">🍔</span><span class="label">Foto pronto</span></div>
+            </div>
+            <div class="card-body">
+              <h3>#${b.id} ${b.name}</h3>
+              <p>${b.ingredients}</p>
+              <div class="size-selector">${Object.entries(TAMAÑOS).map(([key,t]) => `<button type="button" class="size-btn ${key==='simple'?'active':''}" data-size="${key}">${t.label}</button>`).join("")}</div>
+              <div class="precio" id="precio-${b.id}">$${formatPrice(size.precio)}</div>
+              <div class="card-actions">
+                <button type="button" class="btn-agregar" onclick="app.addToCart(${b.id},'simple')">Agregar +</button>
+                <button type="button" class="btn-ws-sm" onclick="app.pedirWS(${b.id},'simple')">💬 Pedir</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      grid.querySelectorAll(".size-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const card = btn.closest(".card");
+          const id = card.dataset.id;
+          const key = btn.dataset.size;
+          card.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          $("#precio-" + id).textContent = `$${formatPrice(TAMAÑOS[key].precio)}`;
+        });
+      });
+    };
+    search.addEventListener("input", e => { filtroTexto = e.target.value; render(); });
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => { chips.forEach(c => c.classList.remove("active")); chip.classList.add("active"); filtroTag = chip.dataset.filter; render(); });
+    });
+    render();
+  },
+
+  renderKids() {
+    const s = $("#infantil");
+    if (!s) return;
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Menú Infantil</h2><p>Para los más chicos</p></header>
+      <div class="product-grid">
+        <div class="product-card reveal"><div class="emoji">${KIDS.emoji}</div><h3>${KIDS.name}</h3><p>${KIDS.ingredients}</p><span class="precio">$${formatPrice(KIDS.price)} (Simple)</span><button type="button" class="btn-orange" style="width:100%;" onclick="app.pedirWSKids()">Pedir por WhatsApp</button></div>
+        <div class="product-card reveal"><div class="emoji">${POLLO.emoji}</div><h3>${POLLO.name}</h3><p>${POLLO.ingredients}</p><span class="precio">$${formatPrice(POLLO.price)}</span><button type="button" class="btn-orange" style="width:100%;" onclick="app.pedirWSPollo()">Pedir por WhatsApp</button></div>
+      </div>
+    `;
+  },
+
+  renderPromos() {
+    const s = $("#promos");
+    if (!s) return;
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Super Promos</h2><p>Los mejores combos</p></header>
+      <div class="product-grid">${PROMOS.map(p => `
+        <div class="product-card reveal"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p><span class="precio">$${formatPrice(p.price)}</span><button type="button" class="btn-orange" style="width:100%;" onclick="app.pedirWSPromo('${p.name.replace(/'/g,"\\'")}')">Pedir por WhatsApp</button></div>
+      `).join("")}</div>
+    `;
+  },
+
+  renderLomo() {
+    const s = $("#lomo");
+    if (!s) return;
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Super Lomo + Papas</h2><p>El clásico infaltable</p></header>
+      <div class="product-grid">
+        <div class="product-card reveal"><div class="emoji">${LOMO.emoji}</div><h3>${LOMO.name}</h3><p>${LOMO.desc}</p><span class="precio">$${formatPrice(LOMO.price)}</span><button type="button" class="btn-orange" style="width:100%;" onclick="app.pedirWSLomo()">Pedir por WhatsApp</button></div>
+      </div>
+    `;
+  },
+
+  renderPanchos() {
+    const s = $("#panchos");
+    if (!s) return;
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Panchos</h2><p>Rápidos y ricos</p></header>
+      <div class="product-grid">${PANCHOS.map(p => `
+        <div class="product-card reveal"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p><span class="precio">$${formatPrice(p.price)}</span><button type="button" class="btn-orange" style="width:100%;" onclick="app.pedirWSPancho('${p.name.replace(/'/g,"\\'")}')">Pedir por WhatsApp</button></div>
+      `).join("")}</div>
+    `;
+  },
+
+  renderSides() {
+    const s = $("#acompanamientos");
+    if (!s) return;
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Papas, Nuggets, Picada y Aros</h2><p>Para compartir</p></header>
+      <div class="product-grid">${SIDES.map(s => `
+        <div class="product-card reveal"><div class="emoji">${s.emoji}</div><h3>${s.name}</h3><p>${s.desc}</p><span class="precio">$${formatPrice(s.price)}</span><button type="button" class="btn-orange" style="width:100%;" onclick="app.pedirWSSide('${s.name.replace(/'/g,"\\'")}')">Pedir por WhatsApp</button></div>
+      `).join("")}</div>
+    `;
+  },
+
+  renderSalsas() {
+    const s = $("#salsas");
+    if (!s) return;
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Salsas y Extras</h2><p>Para darle tu toque</p></header>
+      <div class="product-grid">${SALSAS.map(s => `
+        <div class="product-card reveal"><div class="emoji">${s.emoji}</div><h3>${s.name}</h3><span class="precio">$${formatPrice(s.price)}</span></div>
+      `).join("")}</div>
+    `;
+  },
+
+  renderBebidas() {
+    const s = $("#bebidas");
+    if (!s) return;
+    const tabsHTML = Object.keys(BEBIDAS).map((key,i) => `<button type="button" class="tab-btn ${i===0?'active':''}" data-tab="${key}">${TAB_LABELS[key]}</button>`).join("");
+    const panelsHTML = Object.entries(BEBIDAS).map(([key,items],i) => `
+      <div class="tab-panel ${i===0?'active':''}" id="tab-${key}">
+        <div class="drink-list">${items.map(d => `
+          <div class="drink-item reveal"><div class="emoji">${d.emoji}</div><h4>${d.name}</h4><span class="precio">$${formatPrice(d.price)}</span></div>
+        `).join("")}</div>
+      </div>
+    `).join("");
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Bebidas</h2><p>Acompañá tu pedido</p></header>
+      <div class="tabs">${tabsHTML}</div>${panelsHTML}
+    `;
+    $$("#bebidas .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        $$("#bebidas .tab-btn").forEach(b => b.classList.remove("active"));
+        $$("#bebidas .tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        $(`#tab-${target}`).classList.add("active");
+      });
+    });
+  },
+
+  renderContacto() {
+    const s = $("#contacto");
+    if (!s) return;
+    s.innerHTML = `
+      <header class="section-header reveal"><h2>Contacto / Ubicación</h2><p>Donde encontrarnos</p></header>
+      <div class="contacto-grid">
+        <div class="contacto-card reveal"><h3>📍 Fray Luis Beltrán</h3><p>Maipú, Mendoza, Argentina</p><p>Zona céntrica, fácil acceso</p><button type="button" class="btn-contacto-ws" onclick="app.pedirWSContacto()">Pedir por WhatsApp</button></div>
+        <div class="contacto-card reveal"><h3>📍 Villa Nueva</h3><p>Maipú, Mendoza, Argentina</p><p>Atención a domicilio en la zona</p><button type="button" class="btn-contacto-ws" onclick="app.pedirWSContacto()">Pedir por WhatsApp</button></div>
+        <div class="contacto-card reveal"><h3>📸 Instagram</h3><p>Seguinos para novedades y promos</p><a href="https://instagram.com/${IG_USERNAME}" target="_blank" rel="noopener" class="btn-orange" style="width:100%;">Ver Instagram</a><p class="instagram-placeholder">@${IG_USERNAME}</p></div>
+      </div>
+      <div class="mapa-wrap reveal" style="margin-top:30px;">
+        <iframe src="https://www.google.com/maps?q=D%27Burger+Beltr%C3%A1n+Santa+Fe&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" aria-label="Mapa de D'Burger"></iframe>
+      </div>
+    `;
+  },
+
+  pedirWS(bid, sk) {
+    const b = BURGERS.find(x => x.id === bid);
+    if (!b) return;
+    const t = TAMAÑOS[sk] || TAMAÑOS.simple;
+    openWA(`Hola D' Burgers! Quiero pedir una ${b.name} (${t.label}), $${formatPrice(t.precio)}.`);
+  },
+  pedirWSKids() { openWA(`Hola D' Burgers! Quiero pedir un ${KIDS.name} (Simple), $${formatPrice(KIDS.price)}.`); },
+  pedirWSPollo() { openWA(`Hola D' Burgers! Quiero pedir un ${POLLO.name}, $${formatPrice(POLLO.price)}.`); },
+  pedirWSPromo(name) { openWA(`Hola D' Burgers! Quiero pedir la promo "${name}".`); },
+  pedirWSLomo() { openWA(`Hola D' Burgers! Quiero pedir el ${LOMO.name}, $${formatPrice(LOMO.price)}.`); },
+  pedirWSPancho(name) {
+    const p = PANCHOS.find(x => x.name === name);
+    openWA(`Hola D' Burgers! Quiero pedir un ${name}, $${formatPrice(p.price)}.`);
+  },
+  pedirWSSide(name) {
+    const s = SIDES.find(x => x.name === name);
+    openWA(`Hola D' Burgers! Quiero pedir ${name}, $${formatPrice(s.price)}.`);
+  },
+  pedirWSContacto() { openWA("Hola D' Burgers! Quiero hacer un pedido, por favor pasenme la carta y los precios."); },
+
+  addToCart(bid, sk) {
+    const b = BURGERS.find(x => x.id === bid);
+    if (!b) return;
+    const t = TAMAÑOS[sk] || TAMAÑOS.simple;
+    const ex = carrito.find(i => i.id === bid && i.size === sk);
+    if (ex) ex.qty += 1;
+    else carrito.push({ id: bid, name: b.name, size: sk, sizeLabel: t.label, precio: t.precio, qty: 1 });
+    this.updateCartUI();
+    this.openCart();
+  },
+  modifyQty(id, size, delta) {
+    const item = carrito.find(i => i.id === id && i.size === size);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) carrito = carrito.filter(i => !(i.id === id && i.size === size));
+    this.updateCartUI();
+  },
+  removeItem(id, size) { carrito = carrito.filter(i => !(i.id === id && i.size === size)); this.updateCartUI(); },
+  updateCartUI() {
+    const cc = $(".cart-count"), ci = $("#cart-items"), ct = $("#cart-total");
+    const totalItems = carrito.reduce((acc, i) => acc + i.qty, 0);
+    cc.textContent = totalItems;
+    cc.style.display = totalItems > 0 ? "flex" : "none";
+    if (carrito.length === 0) {
+      ci.innerHTML = `<div class="cart-empty"><p>Tu carrito está vacío</p><button type="button" class="btn-orange" onclick="app.closeCart()">Seguir mirando</button></div>`;
+      ct.textContent = "";
+      return;
+    }
+    ci.innerHTML = carrito.map(item => {
+      const sub = item.precio * item.qty;
+      return `
+        <div class="cart-item">
+          <div class="item-ph">🍔</div>
+          <div class="cart-item-info"><h4>${item.name} <span style="font-weight:400;font-size:0.8rem;">(${item.sizeLabel})</span></h4><p>$${formatPrice(item.precio)} c/u</p></div>
+          <div class="cart-item-controls"><button type="button" onclick="app.modifyQty(${item.id},'${item.size}',-1)">−</button><span>${item.qty}</span><button type="button" onclick="app.modifyQty(${item.id},'${item.size}',1)">+</button></div>
+          <button type="button" class="cart-item-remove" onclick="app.removeItem(${item.id},'${item.size}')" aria-label="Eliminar">×</button>
+          <div class="cart-item-total">$${formatPrice(sub)}</div>
+        </div>
+      `;
+    }).join("");
+    const total = carrito.reduce((acc, i) => acc + i.precio * i.qty, 0);
+    ct.textContent = `Total: $${formatPrice(total)}`;
+  },
+  openCart() {
+    const d = $("#cart-drawer"), o = $("#cart-overlay");
+    d.classList.add("open"); o.style.display = "block";
+  },
+  closeCart() {
+    const d = $("#cart-drawer"), o = $("#cart-overlay");
+    d.classList.remove("open"); o.style.display = "none";
+  },
+  sendOrder() {
+    if (carrito.length === 0) return;
+    let m = "Hola D' Burgers! Quiero pedir:\n";
+    carrito.forEach(i => { m += `- ${i.qty}x ${i.name} (${i.sizeLabel}): $${formatPrice(i.precio * i.qty)}\n`; });
+    const total = carrito.reduce((acc, i) => acc + i.precio * i.qty, 0);
+    m += `\nTotal: $${formatPrice(total)}\n¡Gracias!`;
+    openWA(m);
+  },
+
+  setupListeners() {
+    const nt = $("#nav-toggle"), nv = $("#nav");
+    nt.addEventListener("click", () => { const o = nv.classList.toggle("open"); nt.setAttribute("aria-expanded", o); });
+    $$(".nav a").forEach(a => a.addEventListener("click", () => nv.classList.remove("open")));
+    $("#cart-toggle").addEventListener("click", () => {
+      const d = $("#cart-drawer"), o = $("#cart-overlay");
+      const isOpen = d.classList.toggle("open");
+      o.style.display = isOpen ? "block" : "none";
+    });
+    $("#cart-overlay").addEventListener("click", () => this.closeCart());
+  },
+  setupScrollSpy() {
+    const secs = $$("section[id], header[id]");
+    const links = $$(".nav a[href^='#']");
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === `#${id}`));
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "-15% 0% -60% 0%" });
+    secs.forEach(sec => obs.observe(sec));
+  },
+  setupReveal() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("active"); });
+    }, { threshold: 0.12 });
+    $$(".reveal").forEach(el => obs.observe(el));
+  },
+};
+
+document.addEventListener("DOMContentLoaded", () => app.init());
+</script>
+</body>
+</html>
